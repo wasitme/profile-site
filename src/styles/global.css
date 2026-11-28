@@ -18,7 +18,7 @@
   h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
 }
 
-/* Hero entrance: words rise in one by one, then the name's gradient sweeps across */
+/* Hero entrance: words rise in one by one (name included, in the normal text colour), then the name's gradient sweeps across */
 @keyframes hero-rise {
   from { opacity: 0; transform: translateY(0.6em); filter: blur(6px); }
   to   { opacity: 1; transform: none; filter: none; }
@@ -34,7 +34,7 @@
 }
 .hero-fade { display: block; }
 .hero-name {
-  background: linear-gradient(90deg, var(--color-indigo-500), var(--color-fuchsia-500) 50%, currentColor 50%, currentColor) 100% 0 / 200% 100% no-repeat;
+  background: linear-gradient(90deg, var(--color-indigo-500), var(--color-fuchsia-500) 50%, var(--color-zinc-800) 50%, var(--color-zinc-800)) 100% 0 / 200% 100% no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
