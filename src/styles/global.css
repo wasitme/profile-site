@@ -1,10 +1,24 @@
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/700.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
 /* Class-based dark mode: <html class="dark"> */
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  /* Body text: Cormorant Garamond. Headings: Space Grotesk. */
+  --font-sans: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-heading: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { @apply bg-white text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-200; }
+  /* Cormorant has a small x-height, so bump the base size a little for readability */
+  html { scroll-behavior: smooth; font-size: 112.5%; }
+  body { @apply bg-white font-sans text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-200; }
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
 }
