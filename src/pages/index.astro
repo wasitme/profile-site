@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/Section.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { profile, experience } from '@/data/profile';
+
+const featured = (await getCollection('projects', ({ data }) => data.featured))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<BaseLayout>
+  <section class="py-20">
+    <p class="text-sm text-zinc-500">{profile.location}</p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Hi, I'm {profile.name}.</h1>
+    <p class="mt-2 text-xl text-zinc-600 dark:text-zinc-400">{profile.role}</p>
+    <p class="mt-6 max-w-xl text-lg">{profile.tagline}</p>
+  </section>
+
+  <Section id="about" title="About">
+    <div class="space-y-4 leading-relaxed">{profile.about.map((p) => <p>{p}</p>)}</div>
+  </Section>
+
+  <Section id="experience" title="Experience">
+    <ol class="space-y-8 border-l border-zinc-200 pl-6 dark:border-zinc-800">
+      {experience.map((job) => (
+        <li class="relative">
+          <span class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-indigo-500"></span>
+          <p class="text-sm text-zinc-500">{job.start} – {job.end}</p>
+          <h3 class="font-semibold">{job.role} · {job.company}</h3>
+          <p class="mt-1 text-zinc-600 dark:text-zinc-400">{job.summary}</p>
+          <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">{job.highlights.map((h) => <li>{h}</li>)}</ul>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section id="projects" title="Featured projects">
+    <div class="grid gap-4 sm:grid-cols-2">{featured.map((p) => <ProjectCard project={p} />)}</div>
+    <a href="/projects" class="mt-6 inline-block text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">All projects →</a>
+  </Section>
+
+  <Section id="contact" title="Contact">
+    <p>I'd love to hear from you. The quickest way to reach me is by email.</p>
+    <a href={`mailto:${profile.email}`} class="mt-4 inline-block rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-500">{profile.email}</a>
+    <ul class="mt-6 flex gap-4 text-sm">
+      {profile.socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400">{s.label} ↗</a></li>)}
+    </ul>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, description, tags, url, repo, date } = project.data;
+---
+<BaseLayout title={title} description={description}>
+  <article class="py-12">
+    <a href="/projects" class="text-sm text-zinc-500 hover:underline">← All projects</a>
+    <h1 class="mt-4 text-3xl font-bold tracking-tight">{title}</h1>
+    <p class="mt-2 text-zinc-600 dark:text-zinc-400">{description}</p>
+    <div class="mt-4 flex flex-wrap items-center gap-3 text-sm">
+      <time datetime={date.toISOString()} class="text-zinc-500">{date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' })}</time>
+      {tags.map((t) => <span class="rounded-full bg-zinc-100 px-2 py-0.5 text-xs dark:bg-zinc-800">{t}</span>)}
+      {url && <a href={url} class="text-indigo-600 hover:underline dark:text-indigo-400">Live ↗</a>}
+      {repo && <a href={repo} class="text-indigo-600 hover:underline dark:text-indigo-400">Code ↗</a>}
+    </div>
+    <div class="prose prose-zinc mt-8 max-w-none dark:prose-invert"><Content /></div>
+  </article>
+</BaseLayout>
