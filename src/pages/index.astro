@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Section from '@/components/Section.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
-import { profile, experience } from '@/data/profile';
+import { profile, experience, skills, education } from '@/data/profile';
 
 const featured = (await getCollection('projects', ({ data }) => data.featured))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -20,6 +20,19 @@ const featured = (await getCollection('projects', ({ data }) => data.featured))
     <div class="space-y-4 leading-relaxed">{profile.about.map((p) => <p>{p}</p>)}</div>
   </Section>
 
+  <Section id="skills" title="Skills">
+    <div class="space-y-5">
+      {skills.map((g) => (
+        <div>
+          <h3 class="mb-2 text-sm font-medium text-zinc-500">{g.group}</h3>
+          <ul class="flex flex-wrap gap-2">
+            {g.items.map((s) => <li class="rounded-full border border-zinc-200 px-3 py-1 text-sm dark:border-zinc-800">{s}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </Section>
+
   <Section id="experience" title="Experience">
     <ol class="space-y-8 border-l border-zinc-200 pl-6 dark:border-zinc-800">
       {experience.map((job) => (
@@ -28,10 +41,15 @@ const featured = (await getCollection('projects', ({ data }) => data.featured))
           <p class="text-sm text-zinc-500">{job.start} – {job.end}</p>
           <h3 class="font-semibold">{job.role} · {job.company}</h3>
           <p class="mt-1 text-zinc-600 dark:text-zinc-400">{job.summary}</p>
-          <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">{job.highlights.map((h) => <li>{h}</li>)}</ul>
+          {job.highlights.length > 0 && <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">{job.highlights.map((h) => <li>{h}</li>)}</ul>}
         </li>
       ))}
     </ol>
+    <div class="mt-10">
+      <h3 class="text-sm font-medium text-zinc-500">Education</h3>
+      <p class="mt-1 font-semibold">{education.degree}</p>
+      <p class="text-zinc-600 dark:text-zinc-400">{education.school} · {education.years}</p>
+    </div>
   </Section>
 
   <Section id="projects" title="Featured projects">
@@ -40,7 +58,7 @@ const featured = (await getCollection('projects', ({ data }) => data.featured))
   </Section>
 
   <Section id="contact" title="Contact">
-    <p>I'd love to hear from you. The quickest way to reach me is by email.</p>
+    <p>Open to senior frontend and full-stack opportunities. The quickest way to reach me is by email.</p>
     <a href={`mailto:${profile.email}`} class="mt-4 inline-block rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-500">{profile.email}</a>
     <ul class="mt-6 flex gap-4 text-sm">
       {profile.socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400">{s.label} ↗</a></li>)}

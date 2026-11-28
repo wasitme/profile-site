@@ -11,7 +11,7 @@ npm run build     # type-check + static build to dist/
 npm run preview
 ```
 
-## Where to edit content (all placeholders are marked `PLACEHOLDER`)
+## Where to edit content 
 
 | What | File |
 | --- | --- |
