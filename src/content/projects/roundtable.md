@@ -1,5 +1,5 @@
 ---
-title: "Roundtable"
+title: "Roundtable: Internal Community Platform"
 description: "Internal platform for employees company-wide to submit ideas, feedback and improvement suggestions directly to HR."
 tags: ["Next.js 16", "React 19", "TypeScript", "GraphQL", "Apollo", "NextAuth"]
 date: 2025-06-01
