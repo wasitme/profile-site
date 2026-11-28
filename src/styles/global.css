@@ -17,3 +17,33 @@
   body { @apply bg-white font-sans text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-200; }
   h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
 }
+
+/* Hero entrance: words rise in one by one, then the name's gradient sweeps across */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(0.6em); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes hero-sweep {
+  from { background-position: 100% 0; }
+  to   { background-position: 0 0; }
+}
+.hero-word, .hero-fade {
+  display: inline-block;
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+.hero-fade { display: block; }
+.hero-name {
+  background: linear-gradient(90deg, var(--color-indigo-500), var(--color-fuchsia-500) 50%, currentColor 50%, currentColor) 100% 0 / 200% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-sweep 1.2s ease-out 1s both;
+}
+.dark .hero-name {
+  background-image: linear-gradient(90deg, var(--color-indigo-400), var(--color-fuchsia-400) 50%, var(--color-zinc-200) 50%, var(--color-zinc-200));
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-word, .hero-fade, .hero-name { animation: none; }
+  .hero-name { background-position: 0 0; }
+}

@@ -5,15 +5,30 @@ import Section from '@/components/Section.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import { profile, experience, skills, education } from '@/data/profile';
 
+const heroTitle = `Hi, I'm ${profile.name}.`;
+const nameWords = profile.name.split(' ');
+const heroWords = heroTitle.split(' ').map((w) => ({
+  text: w,
+  isName: nameWords.includes(w.replace(/\.$/, '')),
+}));
+
 const featured = (await getCollection('projects', ({ data }) => data.featured))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 <BaseLayout>
   <section class="py-20">
-    <p class="text-sm text-zinc-500">{profile.location}</p>
-    <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Hi, I'm {profile.name}.</h1>
-    <p class="mt-2 text-xl text-zinc-600 dark:text-zinc-400">{profile.role}</p>
-    <p class="mt-6 max-w-xl text-lg">{profile.tagline}</p>
+    <p class="hero-fade text-sm text-zinc-500" style="--delay: 0ms">{profile.location}</p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl" aria-label={heroTitle}>
+      {heroWords.map(({ text, isName }, i) => (
+        <>
+          <span aria-hidden="true" class="hero-word" style={`--delay: ${150 + i * 90}ms`}>
+            {isName ? <span class="hero-name">{text}</span> : text}
+          </span>{' '}
+        </>
+      ))}
+    </h1>
+    <p class="hero-fade mt-2 text-xl text-zinc-600 dark:text-zinc-400" style={`--delay: ${300 + heroWords.length * 90}ms`}>{profile.role}</p>
+    <p class="hero-fade mt-6 max-w-xl text-lg" style={`--delay: ${420 + heroWords.length * 90}ms`}>{profile.tagline}</p>
   </section>
 
   <Section id="about" title="About">
